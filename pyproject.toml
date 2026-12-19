@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gengifs"
+version = "0.1.0"
+description = "Tiny text-conditioned generator for pixel-art emoji, sprites, and their loops."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "gengifs contributors" }]
+keywords = ["image-generation", "diffusion", "flow-matching", "emoji", "sprites", "pixel-art"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "torch>=2.1",
+  "numpy>=1.24,<2",
+  "pillow>=10.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+text = ["transformers>=4.40"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+gengifs = "gengifs.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gengifs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

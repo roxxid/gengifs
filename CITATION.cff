@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "gengifs: tiny text-conditioned emoji and sprite generators"
+message: "If you use gengifs, please cite it as below."
+type: software
+authors:
+  - name: "gengifs contributors"
+license: Apache-2.0
+repository-code: "https://github.com/roxxid/gengifs"
+keywords:
+  - image generation
+  - diffusion
+  - flow matching
+  - emoji
+  - sprites
+  - pixel art

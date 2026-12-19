@@ -1,0 +1,23 @@
+# Text-conditioned 64px emoji/sprite model.
+# Image size is derived from the packed dataset.
+data: data/emoji64.npz
+out: runs/emoji64
+base_channels: 128
+channel_mult: [1, 2, 2]
+num_res_blocks: 2
+attention_resolutions: [16]
+time_dim: 256
+dropout: 0.0
+batch_size: 128
+steps: 120000
+lr: 2.0e-4
+warmup_steps: 500
+ema_decay: 0.9995
+grad_clip: 1.0
+cond_dropout: 0.1
+log_every: 100
+save_every: 5000
+hflip: true
+amp: true
+logit_normal: true
+device: auto

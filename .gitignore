@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Training artifacts and datasets
+data/
+runs/
+*.pt
+*.npz
+*.log
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
