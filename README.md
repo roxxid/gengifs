@@ -10,9 +10,10 @@ A 16M-parameter model that turns a short prompt into a 64×64 emoji or game
 sprite — and, on the roadmap, a 4-frame loop that plays as an animated emoji.
 Small enough to train on one GPU in a couple of days and to run on the fly.
 
-> **Status: alpha (M0).** The pipeline, model, trainer, sampler and tests work.
-> The first baseline model is being trained; the loop/animation milestone is
-> not built yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Status: alpha (M0).** The pipeline, model, trainer, sampler and tests work;
+> a 20-step smoke run trained and sampled on a Tesla V100. The full baseline
+> model is next, and the loop/animation milestone is not built yet. See
+> [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Why
 

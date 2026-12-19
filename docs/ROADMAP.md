@@ -6,7 +6,7 @@
 - [x] Class and pooled-CLIP text conditioning
 - [x] Unit + end-to-end smoke tests and CI
 - [x] OpenMoji fetcher
-- [ ] Smoke-train on GPU and confirm loss decreases
+- [x] Smoke-train on GPU and confirm loss decreases (V100, 20 steps, loss 1.95 → 1.28)
 
 ## M1 — Static emoji baseline
 
