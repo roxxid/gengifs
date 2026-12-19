@@ -11,9 +11,9 @@ sprite — and, on the roadmap, a 4-frame loop that plays as an animated emoji.
 Small enough to train on one GPU in a couple of days and to run on the fly.
 
 > **Status: alpha (M0).** The pipeline, model, trainer, sampler and tests work;
-> a 20-step smoke run trained and sampled on a Tesla V100. The full baseline
-> model is next, and the loop/animation milestone is not built yet. See
-> [docs/ROADMAP.md](docs/ROADMAP.md).
+> 20-step class- and text-conditioned smoke runs trained and sampled on a
+> Tesla V100. The full baseline model is next, and the loop/animation milestone
+> is not built yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Why
 
@@ -39,8 +39,9 @@ Full survey, links and the loop-generation gap: [docs/RESEARCH.md](docs/RESEARCH
   ODE from `t=1` to `t=0`. Pixel-space avoids a VAE entirely at 32–64px.
 - **Compact ADM-style U-Net** (`src/gengifs/unet.py`) with scale-shift GroupNorm
   conditioning, self-attention at low resolution, and classifier-free guidance.
-- **Text conditioning** through pooled CLIP embeddings (e.g. ViT-B/32) added to
-  the timestep/class embedding. Cross-attention is a planned upgrade.
+- **Text conditioning** through pooled CLIP ViT-B/32 (LAION-2B weights,
+  safetensors) embeddings added to the timestep/class embedding
+  (`--text-model` overrides the encoder). Cross-attention is a planned upgrade.
 - **EMA weights**, fp16 autocast, warmup + cosine LR, checkpoint resume.
 
 ## Install

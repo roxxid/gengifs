@@ -163,6 +163,8 @@ def main(argv: list[str] | None = None) -> int:
     cfg["num_classes"] = int(num_classes)
     cfg["text_dim"] = int(text_dim)
     cfg["classes"] = dataset.classes
+    if cfg["text_dim"] > 0 and dataset.text_model:
+        cfg["text_model"] = dataset.text_model
 
     model = UNet(
         image_size=image_size,

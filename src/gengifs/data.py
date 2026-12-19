@@ -114,6 +114,9 @@ class SpriteDataset(Dataset):
             self.classes = (
                 [str(c) for c in data["classes"]] if "classes" in data else []
             )
+            self.text_model = (
+                str(data["text_model"]) if "text_model" in data else None
+            )
         self.hflip = hflip
 
     def __len__(self) -> int:

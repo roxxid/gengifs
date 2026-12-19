@@ -41,3 +41,19 @@ def test_prepare_with_captions(tmp_path):
     )
     with np.load(out) as data:
         assert list(data["captions"]) == ["a red cat", "a green dog"]
+
+
+def test_dataset_reads_text_embeddings_and_model(tmp_path):
+    src = tmp_path / "src"
+    _write_fixture(src)
+    out = prepare_images(src, tmp_path / "data.npz", size=8)
+    with np.load(out) as data:
+        payload = {key: data[key] for key in data.files}
+    payload["text_emb"] = np.zeros((2, 4), dtype=np.float32)
+    payload["text_model"] = np.array("some-clip", dtype=str)
+    np.savez_compressed(out, **payload)
+
+    dataset = SpriteDataset(out, hflip=False)
+    assert dataset.text is not None and dataset.text.shape == (2, 4)
+    assert dataset.text_model == "some-clip"
+    assert dataset[0]["text"].shape == (4,)

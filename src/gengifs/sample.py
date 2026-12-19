@@ -108,6 +108,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--num", type=int, default=8)
     p.add_argument("--class-id", dest="class_ids", type=int, action="append", default=None)
     p.add_argument("--prompt", action="append", default=None)
+    p.add_argument(
+        "--text-model",
+        default=None,
+        help="CLIP model id; defaults to the encoder recorded in the checkpoint",
+    )
     p.add_argument("--steps", type=int, default=50)
     p.add_argument("--guidance", type=float, default=3.0)
     p.add_argument("--seed", type=int, default=0)
@@ -135,9 +140,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.prompt is not None:
         if cfg.get("text_dim", 0) == 0:
             raise SystemExit("checkpoint was not trained with text conditioning")
-        from .encoders import ClipTextEncoder
+        from .encoders import DEFAULT_CLIP_MODEL, ClipTextEncoder
 
-        encoder = ClipTextEncoder(device=str(device))
+        encoder = ClipTextEncoder(
+            args.text_model or cfg.get("text_model") or DEFAULT_CLIP_MODEL,
+            device=str(device),
+        )
         prompts = args.prompt
         if len(prompts) == 1:
             prompts = prompts * args.num
