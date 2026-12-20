@@ -1,0 +1,31 @@
+{
+  "prompts": [
+    "a smiling face",
+    "a crying cat",
+    "a brown dog",
+    "a red heart",
+    "a purple dragon",
+    "a green alien",
+    "a rocket ship",
+    "a slice of pizza",
+    "a yellow star",
+    "a happy ghost"
+  ],
+  "num": 4,
+  "nearest_mse_mean": 0.04367277771234512,
+  "nearest_mse_median": 0.051077209413051605,
+  "nearest_mse_min": 2.368291279708501e-05,
+  "nearest_mse_max": 0.0772256851196289,
+  "nearest_mse_per_prompt": [
+    8.606910705566406e-05,
+    0.059638701379299164,
+    0.07035692781209946,
+    2.4080276489257812e-05,
+    0.06663250923156738,
+    0.052470844238996506,
+    0.03922303766012192,
+    0.05680946633219719,
+    0.03959612175822258,
+    0.051890015602111816
+  ]
+}

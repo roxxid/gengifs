@@ -1,0 +1,50 @@
+{
+  "seed": 0,
+  "data": "data/openmoji64-text.npz",
+  "out": "runs/emoji64-text",
+  "base_channels": 128,
+  "channel_mult": [
+    1,
+    2,
+    2
+  ],
+  "num_res_blocks": 2,
+  "attention_resolutions": [
+    16
+  ],
+  "time_dim": 256,
+  "dropout": 0.0,
+  "batch_size": 64,
+  "steps": 120000,
+  "lr": 0.0002,
+  "warmup_steps": 500,
+  "ema_decay": 0.9995,
+  "grad_clip": 1.0,
+  "cond_dropout": 0.1,
+  "log_every": 100,
+  "save_every": 5000,
+  "num_workers": 0,
+  "hflip": true,
+  "amp": true,
+  "logit_normal": true,
+  "device": "auto",
+  "num_classes": 12,
+  "text_dim": 512,
+  "resume": null,
+  "image_size": 64,
+  "classes": [
+    "activities",
+    "animals-nature",
+    "component",
+    "extras-openmoji",
+    "extras-unicode",
+    "flags",
+    "food-drink",
+    "objects",
+    "people-body",
+    "smileys-emotion",
+    "symbols",
+    "travel-places"
+  ],
+  "text_model": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K"
+}

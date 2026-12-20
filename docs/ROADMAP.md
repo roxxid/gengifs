@@ -8,12 +8,23 @@
 - [x] OpenMoji fetcher
 - [x] Smoke-train on GPU and confirm loss decreases (V100, 20 steps, loss 1.95 → 1.28)
 
-## M1 — Static emoji baseline
+## M1 — Static emoji baseline (trained; quality issues)
 
-- [ ] Train 64px text-conditioned emoji model on OpenMoji (+ Twemoji/Kenney)
-- [ ] Publish weights and sample grids
-- [ ] Add CLIP-score / human-rating eval script
+- [x] Train 64px text-conditioned emoji model on OpenMoji
+  (120k steps, batch 64, V100, 9h21m)
+- [x] Publish sample grids and an evaluation script
+  (see [M1.md](M1.md), `scripts/eval_prompts.py`)
+- [ ] Publish weights
+- [ ] Add CLIP-score / human-rating evaluation
 - [ ] Cross-attention text conditioning (replace pooled embeddings)
+
+## M1.5 — Fix conditioning and text adherence
+
+- [x] Independent class/text dropout in the trainer
+  (`--class-dropout`, `--text-dropout`)
+- [ ] Retrain with text-only / independent dropout so prompts alone work
+- [ ] Reduce memorization: add Twemoji + Kenney, fewer epochs, more augmentation
+- [ ] Re-evaluate: the text-only contact sheet should be coherent
 
 ## M2 — Loops
 

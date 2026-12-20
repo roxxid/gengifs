@@ -10,10 +10,12 @@ A 16M-parameter model that turns a short prompt into a 64×64 emoji or game
 sprite — and, on the roadmap, a 4-frame loop that plays as an animated emoji.
 Small enough to train on one GPU in a couple of days and to run on the fly.
 
-> **Status: alpha (M0).** The pipeline, model, trainer, sampler and tests work;
-> 20-step class- and text-conditioned smoke runs trained and sampled on a
-> Tesla V100. The full baseline model is next, and the loop/animation milestone
-> is not built yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Status: alpha (M1).** A 64px baseline is trained on OpenMoji (120k steps
+> on a V100); the pipeline, trainer, sampler and tests work. Text-only
+> generation is not usable yet: training dropped class and text together, so
+> text-only was out of distribution, and the run memorized training images.
+> See [docs/M1.md](docs/M1.md) for the evaluation and next steps, and
+> [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Why
 
@@ -111,7 +113,7 @@ src/gengifs/
   encode_captions.py  CLIP embedding pass
   cli.py           `gengifs` entry point
 configs/           reference training configs
-scripts/           dataset fetchers
+scripts/           dataset fetchers and prompt evaluator
 tests/             unit + end-to-end smoke tests
 docs/              research notes and roadmap
 ```

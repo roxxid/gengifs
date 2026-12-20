@@ -36,6 +36,8 @@ DEFAULTS: dict = {
     "ema_decay": 0.9995,
     "grad_clip": 1.0,
     "cond_dropout": 0.1,
+    "class_dropout": None,
+    "text_dropout": None,
     "log_every": 100,
     "save_every": 5000,
     "num_workers": 0,
@@ -70,6 +72,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--ema-decay", dest="ema_decay", type=float, default=None)
     p.add_argument("--grad-clip", dest="grad_clip", type=float, default=None)
     p.add_argument("--cond-dropout", dest="cond_dropout", type=float, default=None)
+    p.add_argument("--class-dropout", dest="class_dropout", type=float, default=None)
+    p.add_argument("--text-dropout", dest="text_dropout", type=float, default=None)
     p.add_argument("--log-every", dest="log_every", type=int, default=None)
     p.add_argument("--save-every", dest="save_every", type=int, default=None)
     p.add_argument("--num-workers", dest="num_workers", type=int, default=None)
@@ -166,6 +170,15 @@ def main(argv: list[str] | None = None) -> int:
     if cfg["text_dim"] > 0 and dataset.text_model:
         cfg["text_model"] = dataset.text_model
 
+    class_dropout = (
+        cfg["class_dropout"] if cfg["class_dropout"] is not None else cfg["cond_dropout"]
+    )
+    text_dropout = (
+        cfg["text_dropout"] if cfg["text_dropout"] is not None else cfg["cond_dropout"]
+    )
+    cfg["class_dropout"] = class_dropout
+    cfg["text_dropout"] = text_dropout
+
     model = UNet(
         image_size=image_size,
         base_channels=cfg["base_channels"],
@@ -228,12 +241,12 @@ def main(argv: list[str] | None = None) -> int:
         if text is not None:
             text = text.to(device)
 
-        if cfg["cond_dropout"] > 0 and (cfg["num_classes"] > 0 or cfg["text_dim"] > 0):
-            drop = torch.rand(x0.shape[0], device=device) < cfg["cond_dropout"]
-            if cfg["num_classes"] > 0:
-                y = y.masked_fill(drop, cfg["num_classes"])
-            if text is not None:
-                text = text * (~drop).float()[:, None]
+        if cfg["num_classes"] > 0 and class_dropout > 0:
+            drop = torch.rand(x0.shape[0], device=device) < class_dropout
+            y = y.masked_fill(drop, cfg["num_classes"])
+        if text is not None and text_dropout > 0:
+            drop = torch.rand(x0.shape[0], device=device) < text_dropout
+            text = text * (~drop).float()[:, None]
 
         t = sample_timesteps(x0.shape[0], device, logit_normal=cfg["logit_normal"])
         xt, velocity = flow_targets(x0, t)
